@@ -1,0 +1,27 @@
+-- Avval eski jadvalni o'chirib tashlang (agar mavjud bo'lsa)
+DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS accounts CASCADE;
+
+-- Yangi users jadvalini yarating
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    chat_id BIGINT UNIQUE NOT NULL,  -- <<< Muhim: UNIQUE qo'shildi!
+    username VARCHAR(255),
+    full_name VARCHAR(255),
+    phone_number VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Eski accounts jadvalini o'chirib, yangisini yaratamiz (yoki ALTER TABLE ishlatamiz)
+
+DROP TABLE IF EXISTS accounts CASCADE;
+
+CREATE TABLE accounts (
+    id SERIAL PRIMARY KEY,
+    user_chat_id BIGINT REFERENCES users(chat_id) ON DELETE CASCADE,
+    generated_username VARCHAR(255) UNIQUE,
+    generated_password VARCHAR(255),
+    status VARCHAR(50) DEFAULT 'approved',  -- endi approved bo'ladi
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    end_time TIMESTAMP NOT NULL  -- YANGI: akkaunt tugash vaqti
+);
