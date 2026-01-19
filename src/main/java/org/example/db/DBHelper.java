@@ -5,9 +5,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class DBHelper {
-    private static final String URL = "jdbc:postgresql://localhost:5432/postgres"; // O'zgartiring
-    private static final String USER = "postgres";
-    private static final String PASS = "1";
+   private static final String URL = "jdbc:postgresql://nozomi.proxy.rlwy.net:39056/railway";
+   private static final String USER = "postgres";
+   private static final String PASS = "tfbWXHsohxXQAczniEpmsBAPvBMpubQU";
+
 
     private Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASS);
